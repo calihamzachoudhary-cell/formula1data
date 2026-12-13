@@ -27,7 +27,7 @@ st_speed DOUBLE,
 PRIMARY KEY(session_key, driver_number, lap_number))
 """)
 
-df = get("laps", session_key=9912)
+laps_df = get("laps", session_key=9912)
 
 con.sql(""" 
 INSERT OR REPLACE INTO laps
