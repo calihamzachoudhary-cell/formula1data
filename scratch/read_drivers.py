@@ -11,3 +11,11 @@ print(con.sql("""
  GROUP BY name, team
  ORDER BY fastest_lap
 """))
+
+print(con.sql("""
+    SELECT s.date_start, s.circuit_short_name, d.name, d.team
+    FROM drivers d
+    JOIN sessions s ON d.session_key = s.session_key
+    WHERE d.number = 22
+    ORDER BY s.date_start
+"""))

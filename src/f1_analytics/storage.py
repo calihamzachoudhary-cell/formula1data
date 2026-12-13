@@ -10,10 +10,13 @@ def connect(path: str = DB_PATH) -> duckdb.DuckDBPyConnection:
 
 def create_tables(con) -> None:
     con.sql("""
-    CREATE TABLE IF NOT EXISTS drivers(
-    number INTEGER PRIMARY KEY,
-    name TEXT,
-    team TEXT)
+        CREATE TABLE IF NOT EXISTS drivers (
+            session_key INTEGER,
+            number      INTEGER,
+            name        TEXT,
+            team        TEXT,
+            PRIMARY KEY (session_key, number)
+        )
     """)
     con.sql("""
         CREATE TABLE IF NOT EXISTS laps (
@@ -31,7 +34,7 @@ def save_session(con, session_key: int) -> None:
     driver_df = get("drivers", session_key=session_key)
     con.sql(""" 
         INSERT OR REPLACE INTO drivers
-        SELECT driver_number, full_name, team_name FROM driver_df
+        SELECT session_key, driver_number, full_name, team_name FROM driver_df
     """)
     laps_df = get("laps", session_key=session_key)
     con.sql(""" 
