@@ -2,20 +2,20 @@ import duckdb
 con = duckdb.connect("data/f1.duckdb")
 
 print(con.sql("SHOW TABLES"))
-print(con.sql("SELECT * FROM  laps"))
-print(con.sql("SELECT * FROM  drivers"))
+# print(con.sql("SELECT * FROM  laps"))
+# print(con.sql("SELECT * FROM  drivers"))
 
-print(con.sql("""
- SELECT name, team, MIN(lap_duration) AS fastest_lap FROM laps
- JOIN drivers ON laps.driver_number = drivers.number
- GROUP BY name, team
- ORDER BY fastest_lap
-"""))
+con = duckdb.connect("data/f1.duckdb")
+con.sql("DELETE FROM laps WHERE lap_duration IS NULL")
+print("laps left with no time:", con.execute(
+    "SELECT COUNT(*) FROM laps WHERE lap_duration IS NULL").fetchone()[0])
 
-print(con.sql("""
-    SELECT s.date_start, s.circuit_short_name, d.name, d.team
-    FROM drivers d
-    JOIN sessions s ON d.session_key = s.session_key
-    WHERE d.number = 22
-    ORDER BY s.date_start
-"""))
+print(con.execute("""
+    SELECT d.name, l.driver_number, l.lap_number
+    FROM laps l
+    JOIN drivers d
+      ON l.driver_number = d.number
+     AND l.session_key = d.session_key
+    WHERE l.session_key = ?
+      AND l.lap_duration IS NULL
+""", [9912]).df())

@@ -2,3 +2,8 @@ Metadata-Version: 2.4
 Name: f1-analytics
 Version: 0.1.0
 Requires-Python: >=3.12
+Requires-Dist: duckdb
+Requires-Dist: pandas
+Requires-Dist: requests
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
