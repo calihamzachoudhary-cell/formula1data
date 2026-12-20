@@ -1,0 +1,14 @@
+name: tests # the name shown on GitHub
+
+on: [push, pull_request] # WHEN: on every push and pull request
+
+jobs:
+  test:
+    runs-on: ubuntu-latest # WHERE: a fresh Linux computer from GitHub
+    steps: # WHAT: do these in order
+      - uses: actions/checkout@v5 # 1. download your code
+      - uses: actions/setup-python@v6 # 2. install Python
+        with:
+          python-version: "3.13"
+      - run: pip install -e ".[dev]" # 3. install your ingredients
+      - run: python -m pytest # 4. run the tests

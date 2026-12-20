@@ -6,6 +6,12 @@ build-backend = "setuptools.build_meta"
 name = "f1-analytics"
 version = "0.1.0"
 requires-python = ">=3.12"
+dependencies = [                       # NEW: what the code needs to run
+    "duckdb", "pandas", "requests",    # NEW
+]                                      # NEW
+
+[project.optional-dependencies]        # NEW: extra tools only for development
+dev = ["pytest"]                       # NEW
 
 [tool.setuptools.packages.find]
 where = ["src"]
