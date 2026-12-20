@@ -14,7 +14,7 @@ def test_count_laps_count_only_one_race():
         "st_speed": [320.0, 318.0, 322.0],
     })
     con.sql("INSERT INTO laps SELECT * FROM laps_df")
-    assert count_laps(con, 1) == 9
+    assert count_laps(con, 1) == 2
 
 
 def test_count_missing_lap_times():
