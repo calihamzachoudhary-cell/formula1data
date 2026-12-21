@@ -19,3 +19,5 @@ print(con.execute("""
     WHERE l.session_key = ?
       AND l.lap_duration IS NULL
 """, [9912]).df())
+
+print(con.execute("SELECT count(*) FROM lap_rejects").df())
