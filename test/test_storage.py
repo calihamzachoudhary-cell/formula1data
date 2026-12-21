@@ -45,3 +45,18 @@ def test_load_laps_sends_bad_laps_to_rejects():
     assert count_laps(con, 1) == 2
     assert count_rejects(con, 1) == 1   # how many have None?
     assert len(lap_df) == count_laps(con, 1) + count_rejects(con, 1)
+
+
+def test_rejected_lap_has_a_reason():
+    con = duckdb.connect(":memory:")
+    create_tables(con)
+    lap_df = pd.DataFrame({
+        "session_key":   [1],
+        "driver_number": [27],
+        "lap_number":    [1],
+        "lap_duration":  [None],     # one bad lap only
+        "st_speed":      [None],
+    })
+    load_laps(con, lap_df)
+    reason = con.execute("SELECT reason from lap_rejects").fetchone()[0]
+    assert reason == "missing lap_duration"
